@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MEERA Online Education </title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Auth screen -->
+  <main id="auth-view" class="auth-wrap hidden">
+    <section class="auth-card">
+      <div class="brand brand-lg"><span class="logo">TM</span><div><h1>MEERA Online Education</h1><p class="muted">Meera Learning Platform</p></div></div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="login" role="tab">Sign in</button>
+        <button class="tab" data-tab="register" role="tab">Create account</button>
+      </div>
+      <form id="login-form" class="form" novalidate>
+        <label>Email<input type="email" name="email" autocomplete="username" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+        <p class="form-error" id="login-error"></p>
+        <button class="btn primary block" type="submit">Sign in</button>
+        <div class="demo">
+          <strong>Demo accounts</strong>
+          <button type="button" class="link demo-fill" data-email="admin@oem.test" data-pass="Admin@123">Admin</button>
+          <button type="button" class="link demo-fill" data-email="teacher@oem.test" data-pass="Teacher@123">Teacher</button>
+          <button type="button" class="link demo-fill" data-email="student@oem.test" data-pass="Student@123">Student</button>
+        </div>
+      </form>
+      <form id="register-form" class="form hidden" novalidate>
+        <label>Full name<input type="text" name="name" autocomplete="name" required minlength="2"></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Password<input type="password" name="password" autocomplete="new-password" required minlength="8"><small class="muted">At least 8 characters, with letters and numbers.</small></label>
+        <p class="form-error" id="register-error"></p>
+        <button class="btn primary block" type="submit">Create student account</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- App shell -->
+  <div id="app-view" class="shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="logo">M</span><span class="brand-text">MEERA Online Education<br>Management</span></div>
+      <nav id="nav" aria-label="Main"></nav>
+      <div class="sidebar-foot">
+        <div id="who" class="who"></div>
+        <button class="btn ghost block" id="logout-btn">Sign out</button>
+      </div>
+    </aside>
+    <div class="content">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Toggle menu">&#9776;</button>
+        <h2 id="page-title">Dashboard</h2>
+        <button class="icon-btn bell" id="bell-btn" aria-label="Notifications">&#128276;<span id="bell-count" class="badge hidden">0</span></button>
+      </header>
+      <main id="page" class="page"></main>
+    </div>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head"><h3 id="modal-title"></h3><button class="icon-btn" id="modal-close" aria-label="Close">&times;</button></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
