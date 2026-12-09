@@ -1,0 +1,3 @@
+[submodule "oem-mysql/oem"]
+    path = oem-mysql/oem
+    url = https://github.com/KumarThanus/Meera-Education-System.git
