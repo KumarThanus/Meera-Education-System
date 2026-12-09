@@ -6,6 +6,7 @@ const { initDb } = require('./db');
 
 // Start the MySQL connection once; every API request waits for it to be ready.
 const ready = initDb();
+seed();
 ready.catch(() => {}); // reported by the middleware / server.js
 
 const app = express();
